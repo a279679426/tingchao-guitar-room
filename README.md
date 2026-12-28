@@ -1,6 +1,8 @@
 # 听潮弹唱
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [项目详情](https://a279679426.github.io/tingchao-guitar-room.html)
+
+## 怎么在浏览器里切换吉他指法和节奏练习？
 
 在浏览器里按曲目和风格整理吉他练习，查看指法、节奏面板与练习页面之间的切换。
 

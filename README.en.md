@@ -1,6 +1,8 @@
 # Tingchao Guitar Room
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/tingchao-guitar-room.html)
+
+## How can I switch between chord and rhythm practice in a browser?
 
 Explore a browser-based guitar practice library with song filters, fingering controls and rhythm views.
 
