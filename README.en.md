@@ -18,6 +18,8 @@ Visit http://127.0.0.1:8080 and choose the home page from the listing. Pick a ca
 
 ## Usage notes
 
+Opened the practice homepage on a local static server. Audio playback and synchronization remain untested.
+
 This checkout includes the pages and publishing tools. Playback and synchronization depend on separately supplied media and companion files you have permission to use.
 
 ## Files and resources
