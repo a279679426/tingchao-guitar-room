@@ -1,15 +1,23 @@
-# tingchao-guitar-room
+# Tingchao Guitar Room
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**Local guitar practice interface and publishing tools.**
+Explore a browser-based guitar practice library with song filters, fingering controls and rhythm views.
 
-Open the local HTML entrance to preview the practice interface and navigation.
+## Quick start
 
-## Getting started
+Download the repository and open 听潮弹唱.html in a browser, or serve the folder locally.
 
-Open the HTML entrypoint in a browser. Provide your own authorized learning resources when configuring a library.
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
 
-## Project entry point
+Visit http://127.0.0.1:8080 and choose the home page from the listing. Pick a category, then open 常用弹法.html to explore practice controls.
 
-[听潮弹唱.html](%E5%90%AC%E6%BD%AE%E5%BC%B9%E5%94%B1.html)
+## Usage notes
+
+This checkout includes the pages and publishing tools. Playback and synchronization depend on separately supplied media and companion files you have permission to use.
+
+## Files and resources
+
+[听潮弹唱.html](%E5%90%AC%E6%BD%AE%E5%BC%B9%E5%94%B1.html) · [常用弹法.html](%E5%B8%B8%E7%94%A8%E5%BC%B9%E6%B3%95.html) · [弹唱试听.html](%E5%BC%B9%E5%94%B1%E8%AF%95%E5%90%AC.html)
