@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>听潮弹唱 · 弹唱热榜</title><link rel="stylesheet" href="资源/style.css"><link rel="stylesheet" href="资源/home.css"><link rel="stylesheet" href="资源/dark.css"></head>
+<body class="homeMode">
+<div id="home">
+<header class="homeHeader"><a class="homeBrand" href="#home" aria-label="听潮弹唱首页"><span class="brandMark">♪</span><span>听潮弹唱<small>跟着喜欢的歌，慢慢弹</small></span></a><div class="homeHeaderLinks"><a href="#homeChartTitle">排行榜</a><a href="常用弹法.html">练习工具</a></div></header>
+<div class="homeSidebar"><div class="sideLabel">音乐空间</div><nav aria-label="音乐导航"><button class="active" data-home-view="all"><i data-i="music-2"></i>发现音乐</button><button data-home-view="fav"><i data-i="heart"></i>我的收藏</button><button data-home-view="recent"><i data-i="clock-3"></i>最近练习</button></nav><div class="sideLabel">弹唱歌单</div><nav aria-label="歌单导航"><button data-side-collection="folk">民谣时光</button><button data-side-collection="strum">经典扫弦</button><button data-side-collection="jay">周杰伦精选</button><button data-side-collection="classic">经典流行</button></nav><div class="sideLabel">练习工具</div><a class="sideTool" href="常用弹法.html"><i data-i="guitar"></i>常用弹法与和弦</a><div class="sidebarNote">一把吉他，<br>一些想唱的歌。</div></div>
+<nav class="homeMobileNav" aria-label="音乐导航"><button class="active" data-home-view="all">发现音乐</button><button data-home-view="fav">我的收藏</button><button data-home-view="recent">最近练习</button></nav>
+<div class="homeTopSearch"><label class="homeSearch"><i data-i="search"></i><input id="homeQuery" type="search" placeholder="搜索歌曲、歌手或弹唱合集" aria-label="搜索歌曲或歌手" autocomplete="off"><kbd>搜索</kbd></label><span class="searchCaption">今天想弹哪一首？</span></div>
+<div class="homeHero"><div class="homeHeroInner"><div class="homeIntro"><p class="homeEyebrow">你的弹唱时刻</p><h1>把喜欢的歌，<br>弹给自己听。</h1><p>从《成都》到《晴天》，慢慢弹。</p><button class="homePrimary" id="heroPractice"><i data-i="play"></i>开始今天的练习</button></div><div class="heroRecords" aria-hidden="true"><div class="vinylDisc"></div><img class="recordBack" src="资源/封面/七里香.jpg" alt=""><img class="recordFront" src="资源/封面/叶惠美.jpg" alt=""></div></div></div>
+<div class="homeContent"><section class="homeCollections" aria-label="弹唱合集"><div class="homeSectionHead"><h2>你的弹唱歌单</h2></div><div id="homeCollections" class="collectionGrid"></div></section><section class="homeDirectory" aria-labelledby="homeChartTitle"><div class="homeSectionHead"><div><h2 id="homeChartTitle">弹唱热度榜</h2><p id="homeListDescription">从热榜到经典，找到下一首想弹的歌。</p></div><a href="常用弹法.html">练习节奏型</a></div><div class="homeControls"><select id="homeArtist" aria-label="按歌手筛选"><option value="">全部歌手</option></select><select id="homeStyle" aria-label="按风格筛选"><option value="">全部风格</option><option>民谣</option><option>流行</option><option>摇滚</option><option>粤语</option></select><select id="homeSort" aria-label="排序方式"><option value="hot">按热度</option><option value="artist">按歌手</option><option value="title">按歌名</option></select><button id="homeReset">重置</button><select id="homeStatus" aria-label="歌曲状态"><option value="all">全部歌曲</option><option value="ready" selected>可直接跟练</option><option value="vocal">歌曲录音</option><option value="piano">钢琴伴奏</option><option value="pending">待补齐音源</option></select><span id="homeResultCount"></span></div><div id="homeQuickSongs" class="homeQuickSongs"><span>常弹歌曲</span><button data-song-name="老男孩">老男孩</button><button data-song-name="红色高跟鞋">红色高跟鞋</button><button data-song-name="成都">成都</button><button data-song-name="平凡之路">平凡之路</button><button data-song-name="蓝莲花">蓝莲花</button></div><div class="homeLayout"><div><div id="homeChart"></div><div id="homeOtherSection"><div class="homeTailHead"><h2 id="homeOtherTitle">周杰伦其他热门</h2><p>没有进入上方弹唱榜的歌曲，按 Spotify 热度继续排列。</p></div><div id="homeOther"></div></div><p id="homeEmpty" hidden>没有找到歌曲，试试其他歌名或歌手。</p></div></div></section></div>
+<footer class="homeFooter"><span id="homeCollectionSummary"></span><span>陪你把一首歌弹好</span></footer>
+<div id="homeMini" aria-label="首页播放器"><button class="miniSong" id="homeMiniOpen" title="打开当前歌曲的跟练谱"><span id="homeMiniArt"></span><span><b id="homeMiniTitle"></b><small id="homeMiniArtist"></small></span><i data-i="chevron-right"></i></button><div class="miniPlayback"><div class="miniButtons"><button id="homeMiniPrev" data-i="skip-back" title="上一首"></button><button id="homeMiniPlay" data-i="play" title="播放或暂停"></button><button id="homeMiniNext" data-i="skip-forward" title="下一首"></button></div><div class="miniSeek"><time id="homeMiniTime">00:00</time><input id="homeMiniPosition" type="range" min="0" max="1" step="0.1" value="0" aria-label="播放进度"><time id="homeMiniDuration"></time></div></div><button class="miniPractice" id="homeMiniPractice"><i data-i="guitar"></i>打开跟练谱</button></div>
+</div>
+<div id="shell">
+<aside>
+<header class="brand"><svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><path fill="#13654e" d="M3 13C5-1 39-1 41 13Q44 29 25 42Q22 44 19 42Q0 29 3 13"/><path fill="none" stroke="#d2fa99" stroke-width="3" stroke-linecap="round" d="M11 19v4m5-9v13m6-17v21m6-16v10m5-7v4"/></svg>听潮弹唱<button data-i="panel-left-close" class="push" id="closeSide" title="收起曲库"></button></header>
+<div class="search"><i data-i="search"></i><input id="query" autocomplete="off" placeholder="搜索歌名、专辑、歌手" aria-label="搜索曲库"><button id="clear" hidden data-i="x" title="清空"></button></div>
+<nav id="tabs"><button data-tab="all" class="active" title="先列吉他榜单与经典弹唱，再列周杰伦其他热门歌曲">曲库 <span id="num"></span></button><button data-tab="fav">收藏</button><button data-tab="recent">最近</button></nav>
+<div id="filters"><select id="group" aria-label="音源类别"></select><select id="album" aria-label="专辑"></select></div>
+<a class="extraCatalog" href="弹唱热门200.html">分类与弹唱合集</a>
+<div id="songs"></div>
+</aside>
+<div id="shade"></div>
+<main>
+<header id="songHeader"><button id="homeButton" title="返回首页">← 首页</button><button id="openSide" data-i="list-music" title="打开曲库"></button><div id="art"></div><div class="title"><div><h1 id="name"></h1><button data-i="heart" id="like" title="收藏"></button></div><div id="artist"></div></div>
+<div class="tools"><select id="source" aria-label="播放音源"><option>原录音</option><option>吉他伴奏</option><option>录音 + 吉他</option><option>只听节奏</option><option>静音跟练</option></select><button id="edit"><i data-i="pencil-line"></i><span>校谱</span></button><button id="settings" data-i="settings-2" title="练习设置"></button><button id="full" data-i="expand" title="全屏"></button></div></header>
+<div id="work">
+<section class="score">
+<div id="info"><select id="notation" aria-label="谱面显示"><option>六线谱 · ×</option><option>六线谱 · 品位</option><option>歌词谱</option></select><span id="details"></span><a id="libraryLink" href="常用弹法.html">常用弹法</a><button id="follow" class="push active"><i data-i="crosshair"></i>跟随</button></div>
+<div id="sections"></div>
+<div id="pageTools"><select id="pageMode" aria-label="翻页方式"><option>上下翻页</option><option>连续滚动</option></select><div class="pageNav"><button id="previousHalf" title="上一半页">‹</button><span id="pageCount"></span><button id="nextHalf" title="下一半页">›</button></div></div>
+<div id="lyricCue" hidden aria-label="播放位置的歌词"></div>
+<div id="sheet" tabindex="0" aria-label="同步弹唱谱"></div>
+</section>
+<section class="guide">
+<div class="board">
+<div id="finger">
+<div><div class="hlabel">当前和弦</div><strong id="chord"></strong><div id="diagram"></div></div>
+<div class="after"><div class="hlabel">下一和弦</div><strong id="next"></strong><div id="nextDiagram"></div></div>
+</div>
+<div id="beatDots"></div>
+</div>
+<div class="strum"><div class="row"><b id="hand">右手节奏</b><select id="pattern" class="push" aria-label="右手节奏" title="只修改当前段落"></select></div>
+<div id="arrangeScope"><span id="sectionScope"></span><button id="arrangeParts">各段编配</button></div>
+<div class="row" id="barInfo"><span id="count"></span><span id="patternName"></span><span class="push" id="pulse"></span></div>
+<div id="arrows"></div><div class="legend" id="legend"></div>
+<div class="row" id="barTools"><button id="listen">听节奏</button><button id="barLoop">循环本节</button><button id="rhEdit">改节奏</button></div></div>
+<div id="keys"><span>指法调</span><div id="keyChoices"></div></div><div id="clamp"><label for="capo">变调夹</label><select id="capo"></select><span class="push" id="shapeKey"></span></div>
+<div class="row note"><span id="kind"></span><button class="push" data-i="circle-help" id="help" title="指法与快捷键"></button></div>
+</section>
+</div>
+</main>
+<footer>
+<div id="transport"><button data-i="skip-back" id="prev" title="上一首"></button><button data-i="play" id="play" title="播放 / 暂停"></button><button data-i="skip-forward" id="nextSong" title="下一首"></button></div>
+<div id="seek"><time id="now"></time><div id="track"><canvas id="wave"></canvas><input type="range" min="0" max="1" step=".01" value="0" id="position" aria-label="歌曲进度"></div><time id="duration"></time></div>
+<div id="actions"><select id="speed" aria-label="播放速度"></select><button id="ab" title="依次设置循环起点和终点">A–B</button><button data-i="repeat" id="repeat" title="顺序播放"></button><button id="metro" title="节拍器"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 21 8 3h6l5 18zM11 16 21 3M5 16h12M17 6l2 1"/></svg></button><button data-i="volume-2" id="mute" title="静音"></button><input type="range" id="volume" min="0" max="1" step=".01" aria-label="音量"></div>
+</footer>
+</div>
+<audio id="audio" preload="metadata"></audio>
+<dialog id="modal"><div class="row"><h2 id="dialogTitle"></h2><button class="push" data-i="x" id="close" title="关闭"></button></div><div id="fields"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="资源/icons.js"></script><script src="资源/曲库.js"></script><script src="资源/练习曲库索引.js"></script><script src="资源/热门100.js"></script><script src="资源/弹唱热门200.js"></script><script src="资源/弹唱扩充.js"></script><script src="资源/扩充成品.js"></script><script src="资源/music.js"></script><script src="资源/tab.js"></script><script src="资源/sections.js"></script><script src="资源/rhythm.js"></script><script src="资源/player.js"></script><script src="资源/home.js"></script>
+</body></html>

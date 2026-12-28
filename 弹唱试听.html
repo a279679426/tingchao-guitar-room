@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset=utf-8>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>听潮 · 吉他弹唱</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123549;--sea:#00746f;--foam:#e1f3f0;--sun:#ffd47a;--dim:#536e79;--rule:#c9d9d8}
+body{margin:0;color:var(--ink);background:#f6faf9;font:16px "PingFang SC","Microsoft Yahei",sans-serif}
+main,nav,.controls{width:min(1060px,92%);margin:auto}
+button,select{font:inherit;cursor:pointer;border:none;background:transparent;color:inherit;border-radius:8px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d37b2b;outline-offset:3px}
+nav,header,.pair,.controls,.cap,.guide{display:flex;align-items:center}
+nav{height:76px;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.logo{font-size:19px;letter-spacing:2px;font-weight:700;gap:10px}
+nav select{background:white;border:1px solid var(--rule);padding:9px 12px;font-size:15px}
+header{justify-content:space-between;padding:26px 0 22px}
+h1{margin:0 0 7px;letter-spacing:.05em;font-size:clamp(27px,3vw,38px);line-height:1.3}
+small,.meta,.guide{color:var(--dim);font-size:14px}
+.meta b{color:var(--sea);font-weight:600}
+.next{gap:12px}
+.next strong{font:600 34px/1 "Gill Sans",sans-serif;color:var(--sea);width:58px}
+.next small{font-size:15px}
+#sheet{display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--rule);border-radius:15px;overflow:hidden}
+.bar{position:relative;display:block;text-align:left;border-radius:0;padding:16px 14px 19px;isolation:isolate;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);overflow:hidden}
+.bar:nth-child(4n){border-right:none}
+.bar:nth-last-child(-n+4){border-bottom:none}
+.bar:hover{background:#f1f8f7}
+.bar:focus-visible{outline-offset:-4px}
+.bar.live{background:var(--foam);box-shadow:inset 0 4px var(--sea)}
+.cap{justify-content:space-between;padding:0 6%;margin-bottom:7px}
+.cap b{font:600 38px/1 "Gill Sans",sans-serif;letter-spacing:-1px}
+.cap svg{width:80px;height:88px;color:var(--ink)}
+.live .cap{color:var(--sea)}
+.no{font-size:12px;display:block;color:var(--dim);margin-bottom:6px;font-weight:500}
+.lyric,.rhythm{display:flex;text-align:center;align-items:center}
+.lyric{font-size:24px;font-weight:600;margin-top:10px}
+.lyric span,.rhythm span{flex:1;border-radius:6px;padding:3px 0;line-height:1.4}
+.rhythm{font-size:21px;color:var(--sea);font-family:Arial,sans-serif}
+.rhythm .rest{color:#879d9d}
+.rhythm .on{color:white;background:var(--sea)}
+.lyric .on{background:var(--sun)}
+.guide{justify-content:space-between;gap:10px;padding:15px 0;flex-wrap:wrap}
+.guide button{padding:3px;color:var(--sea);font-size:14px}
+main{padding-bottom:120px}
+footer{position:fixed;inset:auto 0 0;background:var(--ink);color:white;padding:18px 0 calc(18px + env(safe-area-inset-bottom));z-index:5}
+.controls{gap:16px}
+#play{width:54px;height:54px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;flex-shrink:0}
+#play svg{width:25px;height:25px;fill:currentColor}
+#play:hover{background:#ffe2a6}
+.track{gap:12px;flex:1;min-width:0;font:15px/1.2 "Gill Sans",sans-serif;font-variant-numeric:tabular-nums}
+input{width:100%;min-width:30px;cursor:pointer;accent-color:var(--sun)}
+#loop,#speed{padding:9px 10px;font-size:15px;background:#29495c}
+#loop[aria-pressed=true]{background:#b2ebe1;color:var(--ink)}
+#speed option{color:var(--ink);background:white}
+@media(max-width:760px){
+ nav{height:60px}nav select{font-size:14px;padding:7px 8px}.logo{font-size:16px;letter-spacing:1px;gap:5px}
+ header{padding:15px 0}.meta{font-size:12px}.next{gap:6px}.next small{font-size:13px}.next strong{width:43px;font-size:26px}
+ #sheet{grid-template-columns:repeat(2,1fr)}
+ .bar{padding:10px 7px 12px}.bar:nth-child(2n){border-right:none}.bar:nth-child(5),.bar:nth-child(6){border-bottom:1px solid var(--rule)}
+ .cap{margin-bottom:2px}.cap b{font-size:30px}.cap svg{width:62px;height:68px}.rhythm{font-size:17px}.lyric{font-size:20px;margin-top:4px}
+ .controls{flex-wrap:wrap;gap:10px}.track{flex:1 0 100%;order:-1}#play{height:45px;width:45px;margin-right:auto}footer{padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}.guide{font-size:13px}.guide button{font-size:13px}main{padding-bottom:155px}
+}
+</style>
+<nav>
+<div class="pair logo"><svg width="42" height="36" viewBox="0 0 42 36" aria-hidden="true"><circle cx="23" cy="14" r="12" fill="#ffbf56"/><path fill="#f6faf9" d="M0 19Q10 12 20 19T42 19V36H0Z"/><path d="M2 19Q11 13 21 19T40 19M2 25Q11 19 21 25T40 25M7 29Q12 26 21 31T35 31" fill="none" stroke="#00746f" stroke-linecap="round" stroke-width="3"/></svg>听潮弹唱</div>
+<select id="song" aria-label="选择练习曲"></select>
+</nav>
+<main>
+<header><div><h1 id="name"></h1><div class="meta" id="info"></div></div><div class="pair next"><small>下一和弦</small><strong id="next"></strong></div></header>
+<div id="sheet"></div>
+<div class="guide"><span>↓ 下扫　↑ 上扫　· 空挥　｜　点小节跳转</span><button id="save">导出这首歌的谱子 ↓</button></div>
+</main>
+<footer><div class="controls">
+<button id="play" aria-label="播放"></button>
+<div class="pair track"><span id="at">0:00</span><input type="range" min="0" step="0.01" value="0" aria-label="播放进度" id="seek"><span id="total"></span></div>
+<select id="speed" aria-label="播放速度"><option value="0.5">0.5 倍</option><option value="0.75">0.75 倍</option><option value="1" selected>原速</option><option value="1.25">1.25 倍</option></select>
+<button id="loop" aria-pressed="false">整曲循环</button>
+</div></footer>
+<audio id="audio" preload="auto"></audio>
+<script>
+const $=id=>document.getElementById(id), audio=$('audio'), seek=$('seek');
+const shapes={C:'x32010',G:'320003',Am:'x02210',Em:'022000',Dm:'xx0231',D:'xx0232'};
+const songs=[
+ {title:'海岸来信',key:'C',bpm:80,strum:'↓·↓·↓·↓·',chords:'C G Am Em Dm Am G C',words:'沿着海岸 走到黄昏 你把晚霞 寄给了我 风翻过山 浪靠了岸 我在灯下 拆开了信'},
+ {title:'末班车窗',key:'G',bpm:96,strum:'↓·↓↑·↑↓↑',chords:'G Em C D G C D G',words:'末班车上 只剩月光 整座城市 缓缓倒放 我把今天 收进口袋 留一点梦 给明天猜'}
+];
+let score,active=-1,unit=-1,source,frame;
+function makeScore(s){
+ const chords=s.chords.split(' '),lines=s.words.split(' ');
+ return {title:s.title,key:s.key,bpm:s.bpm,meter:'4/4',capo:0,version:'自制伴奏 v1',
+ bars:chords.map((chord,i)=>({chord,shape:shapes[chord],lyric:lines[i],strum:s.strum,
+ startMs:Math.round(i*240000/s.bpm),endMs:Math.round((i+1)*240000/s.bpm)}))};
+}
+function diagram(shape){
+ let g='<path stroke="currentColor" stroke-width="3" d="M6 15H66"/>';
+ for(let i=0;i<=4;i++)g+='<path stroke="currentColor" stroke-width=".85" d="M6 '+(15+i*15)+'h60"/>';
+ [...shape].forEach((f,i)=>{
+  const x=6+i*12;
+  g+='<path stroke="currentColor" stroke-width=".9" d="M'+x+' 15v60"/>';
+  if(f==='x')g+='<path stroke="currentColor" stroke-width="1.4" d="M'+(x-3)+' 4l6 6m0 -6l-6 6"/>';
+  else g+='<circle stroke="currentColor" stroke-width="1.2" cx="'+x+'" cy="'+(f==='0'?7:7.5+15*f)+'" r="'+(f==='0'?3:4.5)+'" fill="'+(f==='0'?'white':'currentColor')+'"/>';
+ });
+ return '<svg viewBox="0 0 72 79" role="img" aria-label="从六弦到一弦 '+shape+'">'+g+'</svg>';
+}
+// 将伴奏先渲染成音频。播放时一律从播放器取得时间。
+function render(s){
+ const rate=24000,len=Math.round(s.bars.at(-1).endMs*rate/1000),out=new Float32Array(len);
+ let seed=127;
+ function noise(){seed=seed*16807%2147483647;return seed/1073741824-1}
+ function pluck(note,start,amp,duration){
+  const delay=rate/(440*2**((note-69)/12)),n=Math.floor(delay),frac=delay-n;
+  let p=Math.round(start*rate),limit=Math.min(len-p,Math.floor(duration*rate));
+  const buf=new Float32Array(n+2);let prev=0;
+  for(let i=0;i<buf.length;i++)buf[i]=prev=.54*prev+.46*noise();
+  let dc=0;
+  for(let i=0;i<limit;i++){
+   let j=i%buf.length;
+   const v=buf[j],a=buf[(j+2)%buf.length],b=buf[(j+1)%buf.length];
+   buf[j]=.993*((1-frac)*a+frac*b);
+   dc+=.036*(v-dc);
+   out[p+i]+=(v-dc)*amp*Math.min(1,(limit-i)/850)*Math.exp(-i/(rate*.66));
+  }
+ }
+ s.bars.forEach(bar=>{
+  const notes=[...bar.shape].flatMap((v,i)=>v==='x'?[]:[[40,45,50,55,59,64][i]+Number(v)]);
+  const beat=60/s.bpm;
+  [...bar.strum].forEach((stroke,i)=>{
+   if(stroke==='·')return;
+   let t=bar.startMs/1000+i*beat/2;
+   const up=stroke==='↑';
+   (up?notes.slice(-4).reverse():notes).forEach((note,k)=>pluck(note,t+.012*k,up?.23:i%4?.28:.38,Math.min(beat*1.3,bar.endMs/1000-t-.012*k)));
+   if(i===0||i===4)pluck(notes[0],t,.34,beat*1.5);
+  });
+ });
+ let peak=.01;for(const v of out)peak=Math.max(peak,Math.abs(v));
+ const wav=new DataView(new ArrayBuffer(44+2*len));
+ const word=(i,w)=>[...w].forEach((c,k)=>wav.setUint8(i+k,c.charCodeAt(0)));
+ word(0,'RIFF');word(8,'WAVEfmt ');word(36,'data');
+ for(const [i,v] of [[4,36+2*len],[16,16],[24,rate],[28,rate*2],[40,len*2]])wav.setUint32(i,v,true);
+ for(const [i,v] of [[20,1],[22,1],[32,2],[34,16]])wav.setUint16(i,v,true);
+ out.forEach((v,i)=>wav.setInt16(44+i*2,Math.tanh(1.5*v/peak)*31000,true));
+ return new Blob([wav],{type:'audio/wav'});
+}
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+function loadSong(){
+ audio.pause();score=makeScore(songs[$('song').selectedIndex]);active=unit=-1;
+ $('name').textContent=score.title;
+ $('info').innerHTML='<b>'+score.key+' 调</b>　4/4　'+score.bpm+' BPM　自制伴奏';
+ $('sheet').replaceChildren();
+ for(const [i,b] of score.bars.entries()){
+  const el=document.createElement('button');el.className='bar';
+  const spans=line=>[...line].map(c=>'<span class="'+(c==='·'?'rest':'')+'">'+c+'</span>').join('');
+  el.innerHTML='<div class="cap"><b><span class="no">'+String(i+1).padStart(2,'0')+'</span>'+b.chord+'</b>'+diagram(b.shape)+'</div><div class="rhythm">'+spans(b.strum)+'</div><div class="lyric">'+spans(b.lyric)+'</div>';
+  el.onclick=()=>{audio.currentTime=b.startMs/1000;draw(true)};
+  $('sheet').append(el);
+ }
+ if(source)URL.revokeObjectURL(source);
+ source=URL.createObjectURL(render(score));audio.src=source;
+ audio.defaultPlaybackRate=audio.playbackRate=Number($('speed').value);
+ seek.max=score.bars.at(-1).endMs/1000;$('total').textContent=clock(+seek.max);
+ draw();
+}
+function draw(manual=false){
+ const t=audio.currentTime,ms=t*1000;
+ seek.value=t;$('at').textContent=clock(t);
+ const i=Math.max(0,score.bars.findLastIndex(b=>b.startMs<=ms+.01));
+ const b=score.bars[i],sub=Math.min(7,Math.floor((ms-b.startMs+.01)*8/(b.endMs-b.startMs)));
+ const bar=$('sheet').children[i];
+ if(active!==i||(!manual&&!audio.paused&&unit<0)){
+  document.querySelector('.live')?.classList.remove('live');bar.classList.add('live');
+  active=i;unit=-1;
+  const box=bar.getBoundingClientRect(),look=(bar.nextElementSibling||bar).getBoundingClientRect();
+  if(!manual&&!audio.paused&&(look.bottom>document.querySelector('footer').getBoundingClientRect().top-10||box.top<0))
+   bar.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ $('next').textContent=score.bars[i+1]?.chord??(audio.loop?score.bars[0].chord:'—');
+ if(unit===sub)return;
+ unit=sub;
+ document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
+ bar.querySelector('.rhythm').children[sub].classList.add('on');
+ bar.querySelector('.lyric').children[Math.floor(sub/2)].classList.add('on');
+}
+function update(){
+ cancelAnimationFrame(frame);unit=-1;draw();
+ const paused=audio.paused;
+ $('play').setAttribute('aria-label',paused?'播放':'暂停');
+ $('play').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(paused?'M6 3L21 12L6 21Z':'M5 4H10V20H5ZM14 4H19V20H14Z')+'"/></svg>';
+ function run(){draw();if(!audio.paused)frame=requestAnimationFrame(run)}
+ if(!paused)run();
+}
+audio.onplay=audio.onpause=audio.onended=update;
+audio.onseeked=()=>draw();
+$('play').onclick=()=>audio.paused?audio.play():audio.pause();
+seek.oninput=()=>{audio.currentTime=+seek.value;draw()};
+$('speed').onchange=e=>audio.defaultPlaybackRate=audio.playbackRate=+e.target.value;
+$('loop').onclick=()=>{audio.loop=!audio.loop;$('loop').setAttribute('aria-pressed',audio.loop);draw()};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.download=score.title+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(score,null,2)],{type:'application/json'}));a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+document.onkeydown=e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('play').click()}};
+songs.forEach(s=>$('song').add(new Option('选曲 · '+s.title)));$('song').onchange=loadSong;
+loadSong();update();
+</script>
+</html>
